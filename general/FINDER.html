@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>オフライン索引｜汎用パターン</title>
+<link rel="stylesheet" href="../portal/style.css">
+<link rel="stylesheet" href="finder.css"></head><body>
+<header class="top"><div class="wrap"><p class="eyebrow">C++実技試験・完全オフライン</p>
+<h1>関数の形を探す</h1><p>ゲームの特徴、TODOの処理、語句で絞る。結果は関連度または学習順位で並べ替え。</p>
+<a class="fallback" href="INDEX.md">ブラウザなし：順位索引</a></div></header>
+<main class="wrap"><section class="finder filters" aria-label="条件">
+<div class="control"><label for="game">ゲーム・題材</label><select id="game"><option value="">指定しない</option>
+<option value="sudoku" data-basis="教材がassessment用と明記" data-note="候補の管理・選択・再帰・復元が中心" data-source="../labs/01_sudoku.md" data-similar="マインスイーパー（44%・共通8項目）、初見のマス目ゲーム（44%・共通8項目）、三目並べ（40%・共通8項目）">数独</option>
+<option value="maze" data-basis="教材がassessment用と明記" data-note="座標・境界・隣接候補・探索が中心" data-source="../labs/02_maze.md" data-similar="五目並べ（69%・共通9項目）、初見のマス目ゲーム（64%・共通9項目）、オセロ（62%・共通10項目）">迷路</option>
+<option value="four" data-basis="前回の出題という本人情報" data-note="合法手・連続数・勝敗・仮手と取消し" data-source="../labs/03_board_games.md" data-similar="三目並べ（100%・共通14項目）、オセロ（93%・共通14項目）、五目並べ（79%・共通11項目）">四目並べ</option>
+<option value="tictactoe" data-basis="同梱ラボの盤面ゲーム" data-note="空きマス・勝ち筋・状態更新・AI" data-source="../labs/03_board_games.md" data-similar="四目並べ（100%・共通14項目）、オセロ（93%・共通14項目）、五目並べ（79%・共通11項目）">三目並べ</option>
+<option value="minesweeper" data-basis="ユーザーの予想・自作練習" data-note="8近傍・開封状態・数字からの推論" data-source="../practice/07_minesweeper_ai/README.md" data-similar="初見のマス目ゲーム（71%・共通10項目）、戦艦（57%・共通8項目）、数独（44%・共通8項目）">マインスイーパー</option>
+<option value="othello" data-basis="盤面と対戦AIからの練習上の仮説" data-note="8方向の合法手・反転・勝敗・仮手の復元" data-source="../labs/03_board_games.md" data-similar="三目並べ（93%・共通14項目）、四目並べ（93%・共通14項目）、五目並べ（73%・共通11項目）">オセロ</option>
+<option value="gomoku" data-basis="連続マス判定からの練習上の仮説" data-note="空きマス・複数方向の連続数・勝敗。AI付きなら取消しも確認" data-source="../labs/03_board_games.md" data-similar="三目並べ（79%・共通11項目）、四目並べ（79%・共通11項目）、オセロ（73%・共通11項目）">五目並べ</option>
+<option value="battleship" data-basis="同梱ラボの盤面ゲーム" data-note="範囲外・二度目の射撃・残数と状態" data-source="../labs/04_sticks_battleship.md" data-similar="マインスイーパー（57%・共通8項目）、三目並べ（50%・共通8項目）、四目並べ（50%・共通8項目）">戦艦</option>
+<option value="sticks" data-basis="同梱ラボのゲーム" data-note="合法手・残数・履歴・取消し" data-source="../labs/04_sticks_battleship.md" data-similar="初見の交互手番ゲーム（75%・共通9項目）、三目並べ（64%・共通9項目）、四目並べ（64%・共通9項目）">棒取り</option>
+<option value="new_grid" data-basis="汎用の仮定" data-note="名前より盤面・近傍・状態を手掛かりに探す" data-source="../reference/08_general_patterns.md" data-similar="マインスイーパー（71%・共通10項目）、五目並べ（64%・共通9項目）、迷路（64%・共通9項目）">初見のマス目ゲーム</option>
+<option value="new_turn" data-basis="汎用の仮定" data-note="合法手・手番・勝敗・履歴を手掛かりに探す" data-source="../reference/08_general_patterns.md" data-similar="棒取り（75%・共通9項目）、三目並べ（62%・共通10項目）、四目並べ（62%・共通10項目）">初見の交互手番ゲーム</option>
+</select></div><div class="control"><label for="task">TODOの処理</label>
+<select id="task"><option value="">指定しない</option>
+<option value="デバッグ">デバッグ</option>
+<option value="再帰">再帰</option>
+<option value="列挙">列挙</option>
+<option value="判定">判定</option>
+<option value="削除">削除</option>
+<option value="取消し">取消し</option>
+<option value="探索">探索</option>
+<option value="更新">更新</option>
+<option value="検索">検索</option>
+<option value="検証">検証</option>
+<option value="構文">構文</option>
+<option value="盤面">盤面</option>
+<option value="読解">読解</option>
+<option value="走査">走査</option>
+<option value="近傍">近傍</option>
+<option value="選択">選択</option>
+<option value="重複">重複</option>
+<option value="集計">集計</option>
+<option value="順序">順序</option>
+</select></div><div class="control wide"><label for="query">語句</label>
+<input id="query" type="search" autocomplete="off" placeholder="例: vector / 近傍 / 戻り値 / undo"></div>
+<div class="control"><label for="sort">並べ順</label><select id="sort">
+<option value="related">関連度順</option><option value="rank">学習順位順</option></select></div>
+<label class="toggle"><input id="only" type="checkbox" checked> 選んだ条件に関係する項目だけ</label>
+<p id="game-note" class="game-note" hidden></p>
+<p id="status" role="status">24項目を学習順位で表示。条件を選ぶと絞り込めます。</p></section>
+<p class="disclaimer">この関連度は教材・練習問題との<strong>構造の近さ</strong>を示す手作業の対応表。題材の「重なり率」は対応するパターン番号の共通数÷全種類数。出題確率や正解の保証ではありません。実際の問題文、ヘッダー、テストを優先してください。</p>
+<section class="section"><div class="sectionhead"><h2>該当する関数の形</h2><span id="count">24件</span></div>
+<div id="results" class="result-list">
+<article class="result" data-rank="01" data-tasks="読解" data-games="sudoku maze four tictactoe minesweeper othello gomoku battleship sticks new_grid new_turn" data-common="false" data-search="ヘッダーから関数の契約を抜く 何を書けばよいか分からない todo 戻り値 引数 const private 仕様 header 課題文 test 読解"><div><span class="rank">R01</span><span class="match" hidden></span></div><h3><a href="entries/01_core.md#r01">ヘッダーから関数の契約を抜く</a></h3><p>何を書けばよいか分からない</p><small>読解</small></article>
+<article class="result" data-rank="02" data-tasks="検証 更新" data-games="maze four tictactoe minesweeper othello gomoku battleship sticks new_grid new_turn" data-common="false" data-search="失敗条件を先に返す 不正入力で状態を守る guard 範囲外 invalid early return fire reveal play 不正手 検証 更新"><div><span class="rank">R02</span><span class="match" hidden></span></div><h3><a href="entries/01_core.md#r02">失敗条件を先に返す</a></h3><p>不正入力で状態を守る</p><small>検証・更新</small></article>
+<article class="result" data-rank="03" data-tasks="列挙" data-games="sudoku maze four tictactoe minesweeper othello gomoku sticks new_grid new_turn" data-common="false" data-search="結果を作って集めて返す 複数の答えを返す vector result push_back return availablemoves neighbors 候補 安全マス 列挙"><div><span class="rank">R03</span><span class="match" hidden></span></div><h3><a href="entries/01_core.md#r03">結果を作って集めて返す</a></h3><p>複数の答えを返す</p><small>列挙</small></article>
+<article class="result" data-rank="04" data-tasks="集計" data-games="sudoku four tictactoe minesweeper othello gomoku battleship new_grid" data-common="false" data-search="カウンタの初期化位置を決める 全体か1グループかを数える count scope ループ 初期化 勝ち筋 勝敗 地雷数 旗の数 集計"><div><span class="rank">R04</span><span class="match" hidden></span></div><h3><a href="entries/01_core.md#r04">カウンタの初期化位置を決める</a></h3><p>全体か1グループかを数える</p><small>集計</small></article>
+<article class="result" data-rank="05" data-tasks="走査 盤面" data-games="sudoku maze four tictactoe minesweeper othello gomoku battleship new_grid" data-common="false" data-search="配列・盤面を走査する 全件または全マスを見る for 二重ループ row col vector 全マス マス目 走査 盤面"><div><span class="rank">R05</span><span class="match" hidden></span></div><h3><a href="entries/01_core.md#r05">配列・盤面を走査する</a></h3><p>全件または全マスを見る</p><small>走査・盤面</small></article>
+<article class="result" data-rank="06" data-tasks="判定" data-games="maze four tictactoe othello gomoku sticks new_grid new_turn" data-common="false" data-search="真偽を早期に判定する 1件でも／全件を調べる bool any all return winner over 勝敗 終了条件 判定"><div><span class="rank">R06</span><span class="match" hidden></span></div><h3><a href="entries/01_core.md#r06">真偽を早期に判定する</a></h3><p>1件でも／全件を調べる</p><small>判定</small></article>
+<article class="result" data-rank="07" data-tasks="更新" data-games="four tictactoe othello gomoku battleship sticks new_turn" data-common="false" data-search="状態更新を1回だけ行う 成功時だけ複数の値を変える state update 残数 履歴 makemove play 残数 更新"><div><span class="rank">R07</span><span class="match" hidden></span></div><h3><a href="entries/01_core.md#r07">状態更新を1回だけ行う</a></h3><p>成功時だけ複数の値を変える</p><small>更新</small></article>
+<article class="result" data-rank="08" data-tasks="集計 列挙" data-games="sudoku minesweeper new_grid" data-common="false" data-search="全体結果と局所変数を分ける 複数の対象から結論を集める result local deduction scope deduce 推論 safe mine 集計 列挙"><div><span class="rank">R08</span><span class="match" hidden></span></div><h3><a href="entries/01_core.md#r08">全体結果と局所変数を分ける</a></h3><p>複数の対象から結論を集める</p><small>集計・列挙</small></article>
+<article class="result" data-rank="09" data-tasks="検証 盤面" data-games="sudoku maze four tictactoe minesweeper othello gomoku battleship new_grid" data-common="false" data-search="添字を使う前に境界を確認する 端や範囲外を扱う bounds index size 範囲外 isfree 端 検証 盤面"><div><span class="rank">R09</span><span class="match" hidden></span></div><h3><a href="entries/02_implementation.md#r09">添字を使う前に境界を確認する</a></h3><p>端や範囲外を扱う</p><small>検証・盤面</small></article>
+<article class="result" data-rank="10" data-tasks="近傍 盤面 列挙" data-games="maze minesweeper othello new_grid" data-common="false" data-search="隣接候補を生成して選別する 4近傍や8近傍を調べる neighbors dr dc dx dy 上下左右 斜め 地雷 近傍 盤面 列挙"><div><span class="rank">R10</span><span class="match" hidden></span></div><h3><a href="entries/02_implementation.md#r10">隣接候補を生成して選別する</a></h3><p>4近傍や8近傍を調べる</p><small>近傍・盤面・列挙</small></article>
+<article class="result" data-rank="11" data-tasks="重複 列挙" data-games="sudoku minesweeper new_grid" data-common="false" data-search="存在確認して重複を防ぐ 同じ結果を一度だけ入れる find end unique 重複 addunique safe 重複登録 重複 列挙"><div><span class="rank">R11</span><span class="match" hidden></span></div><h3><a href="entries/02_implementation.md#r11">存在確認して重複を防ぐ</a></h3><p>同じ結果を一度だけ入れる</p><small>重複・列挙</small></article>
+<article class="result" data-rank="12" data-tasks="選択 探索" data-games="sudoku maze four tictactoe othello gomoku new_turn" data-common="false" data-search="候補の中から最良を選ぶ 最小候補や最大評価を選ぶ min_element best score comparator ai bestnextcell 次セル 選択 探索"><div><span class="rank">R12</span><span class="match" hidden></span></div><h3><a href="entries/02_implementation.md#r12">候補の中から最良を選ぶ</a></h3><p>最小候補や最大評価を選ぶ</p><small>選択・探索</small></article>
+<article class="result" data-rank="13" data-tasks="取消し 更新" data-games="four tictactoe othello sticks new_turn" data-common="false" data-search="変更内容を逆順に戻す undoや仮手を取り消す undo cancel restore history cancelmove undo 手番 取消し 更新"><div><span class="rank">R13</span><span class="match" hidden></span></div><h3><a href="entries/02_implementation.md#r13">変更内容を逆順に戻す</a></h3><p>undoや仮手を取り消す</p><small>取消し・更新</small></article>
+<article class="result" data-rank="14" data-tasks="検証" data-games="sudoku maze four tictactoe minesweeper othello gomoku battleship sticks new_grid new_turn" data-common="false" data-search="空の入力を先に扱う 空vectorや履歴を読む empty back begin end 空盤面 履歴なし 検証"><div><span class="rank">R14</span><span class="match" hidden></span></div><h3><a href="entries/02_implementation.md#r14">空の入力を先に扱う</a></h3><p>空vectorや履歴を読む</p><small>検証</small></article>
+<article class="result" data-rank="15" data-tasks="判定 更新" data-games="minesweeper battleship new_turn" data-common="false" data-search="状態を分類して列挙値を返す 複数種類の結果を返す enum class result branch shotresult revealresult fire reveal 判定 更新"><div><span class="rank">R15</span><span class="match" hidden></span></div><h3><a href="entries/02_implementation.md#r15">状態を分類して列挙値を返す</a></h3><p>複数種類の結果を返す</p><small>判定・更新</small></article>
+<article class="result" data-rank="16" data-tasks="更新 取消し" data-games="four tictactoe othello battleship sticks new_turn" data-common="false" data-search="成功した操作だけ履歴に残す undoに必要な情報を記録する history push_back pop_back history 直前の手 更新 取消し"><div><span class="rank">R16</span><span class="match" hidden></span></div><h3><a href="entries/02_implementation.md#r16">成功した操作だけ履歴に残す</a></h3><p>undoに必要な情報を記録する</p><small>更新・取消し</small></article>
+<article class="result" data-rank="17" data-tasks="読解 構文" data-games="sudoku" data-common="true" data-search="コピー・参照・const参照を選ぶ 元を変えるか保つか決める copy reference const&amp; auto&amp; cell pointer ポインタ 読解 構文"><div><span class="rank">R17</span><span class="match" hidden></span></div><h3><a href="entries/03_extension.md#r17">コピー・参照・const参照を選ぶ</a></h3><p>元を変えるか保つか決める</p><small>読解・構文</small></article>
+<article class="result" data-rank="18" data-tasks="読解 構文" data-games="sudoku" data-common="true" data-search="constメソッドの読み取りを保つ ヘッダー末尾にconstがある const member method mutate availablemoves adjacentmines 読解 構文"><div><span class="rank">R18</span><span class="match" hidden></span></div><h3><a href="entries/03_extension.md#r18">constメソッドの読み取りを保つ</a></h3><p>ヘッダー末尾にconstがある</p><small>読解・構文</small></article>
+<article class="result" data-rank="19" data-tasks="検索 判定 選択" data-games="" data-common="true" data-search="標準アルゴリズムに置き換える 探索・全件・最小を短く書く find any_of all_of min_element std::find std::all_of 検索 判定 選択"><div><span class="rank">R19</span><span class="match" hidden></span></div><h3><a href="entries/03_extension.md#r19">標準アルゴリズムに置き換える</a></h3><p>探索・全件・最小を短く書く</p><small>検索・判定・選択</small></article>
+<article class="result" data-rank="20" data-tasks="削除 構文" data-games="sudoku" data-common="false" data-search="要素を安全に削除する 候補や履歴から値を消す erase find remove iterator erasecandidate prune 削除 構文"><div><span class="rank">R20</span><span class="match" hidden></span></div><h3><a href="entries/03_extension.md#r20">要素を安全に削除する</a></h3><p>候補や履歴から値を消す</p><small>削除・構文</small></article>
+<article class="result" data-rank="21" data-tasks="再帰 探索" data-games="sudoku maze new_turn" data-common="false" data-search="再帰の終了条件を先に置く 探索を再帰で進める recursion base case backtracking solvenextcell sudoku 再帰 探索"><div><span class="rank">R21</span><span class="match" hidden></span></div><h3><a href="entries/03_extension.md#r21">再帰の終了条件を先に置く</a></h3><p>探索を再帰で進める</p><small>再帰・探索</small></article>
+<article class="result" data-rank="22" data-tasks="取消し 探索" data-games="sudoku four tictactoe othello sticks new_turn" data-common="false" data-search="仮更新と復元を対にする 候補を一つずつ試す make cancel restore simulation alpha_beta sudoku ai 取消し 探索"><div><span class="rank">R22</span><span class="match" hidden></span></div><h3><a href="entries/03_extension.md#r22">仮更新と復元を対にする</a></h3><p>候補を一つずつ試す</p><small>取消し・探索</small></article>
+<article class="result" data-rank="23" data-tasks="デバッグ" data-games="minesweeper battleship" data-common="true" data-search="最初の失敗した検査から逆算する assertやsigabrtで止まる assert test debug breakpoint sigabrt qtcreator デバッグ"><div><span class="rank">R23</span><span class="match" hidden></span></div><h3><a href="entries/03_extension.md#r23">最初の失敗した検査から逆算する</a></h3><p>assertやSIGABRTで止まる</p><small>デバッグ</small></article>
+<article class="result" data-rank="24" data-tasks="列挙 順序" data-games="maze four tictactoe othello gomoku new_grid" data-common="false" data-search="結果の順序を保証する 昇順や行優先が必要 ascending order sort traversal ascending availablemoves 行優先 列挙 順序"><div><span class="rank">R24</span><span class="match" hidden></span></div><h3><a href="entries/03_extension.md#r24">結果の順序を保証する</a></h3><p>昇順や行優先が必要</p><small>列挙・順序</small></article>
+</div></section><p class="foot">Qt Creator・KateではMarkdown本文も開けます。ターミナルなら 
+<code>python3 tools/lookup.py --game maze --task 近傍</code>（exam_usb内で実行）。
+<a href="../SEARCH.md">全文検索の案内</a></p></main>
+<script src="finder.js"></script></body></html>

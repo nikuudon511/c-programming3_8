@@ -1,0 +1,12 @@
+id	name	basis	note	patterns	source
+sudoku	数独	教材がassessment用と明記	候補の管理・選択・再帰・復元が中心	01 03 04 05 08 09 11 12 14 17 18 20 21 22	../labs/01_sudoku.md
+maze	迷路	教材がassessment用と明記	座標・境界・隣接候補・探索が中心	01 02 03 05 06 09 10 12 14 21 24	../labs/02_maze.md
+four	四目並べ	前回の出題という本人情報	合法手・連続数・勝敗・仮手と取消し	01 02 03 04 05 06 07 09 12 13 14 16 22 24	../labs/03_board_games.md
+tictactoe	三目並べ	同梱ラボの盤面ゲーム	空きマス・勝ち筋・状態更新・AI	01 02 03 04 05 06 07 09 12 13 14 16 22 24	../labs/03_board_games.md
+minesweeper	マインスイーパー	ユーザーの予想・自作練習	8近傍・開封状態・数字からの推論	01 02 03 04 05 08 09 10 11 14 15 23	../practice/07_minesweeper_ai/README.md
+othello	オセロ	盤面と対戦AIからの練習上の仮説	8方向の合法手・反転・勝敗・仮手の復元	01 02 03 04 05 06 07 09 10 12 13 14 16 22 24	../labs/03_board_games.md
+gomoku	五目並べ	連続マス判定からの練習上の仮説	空きマス・複数方向の連続数・勝敗。AI付きなら取消しも確認	01 02 03 04 05 06 07 09 12 14 24	../labs/03_board_games.md
+battleship	戦艦	同梱ラボの盤面ゲーム	範囲外・二度目の射撃・残数と状態	01 02 04 05 07 09 14 15 16 23	../labs/04_sticks_battleship.md
+sticks	棒取り	同梱ラボのゲーム	合法手・残数・履歴・取消し	01 02 03 06 07 13 14 16 22	../labs/04_sticks_battleship.md
+new_grid	初見のマス目ゲーム	汎用の仮定	名前より盤面・近傍・状態を手掛かりに探す	01 02 03 04 05 06 08 09 10 11 14 24	../reference/08_general_patterns.md
+new_turn	初見の交互手番ゲーム	汎用の仮定	合法手・手番・勝敗・履歴を手掛かりに探す	01 02 03 06 07 12 13 14 15 16 21 22	../reference/08_general_patterns.md

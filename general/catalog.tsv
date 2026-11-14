@@ -1,0 +1,25 @@
+rank	tier	title	when	keywords	file	tasks
+01	最優先 01–08	ヘッダーから関数の契約を抜く	何を書けばよいか分からない	TODO 戻り値 引数 const private 仕様 header 課題文 test	01_core.md	読解
+02	最優先 01–08	失敗条件を先に返す	不正入力で状態を守る	guard 範囲外 invalid early return fire reveal play 不正手	01_core.md	検証 更新
+03	最優先 01–08	結果を作って集めて返す	複数の答えを返す	vector result push_back return availableMoves neighbors 候補 安全マス	01_core.md	列挙
+04	最優先 01–08	カウンタの初期化位置を決める	全体か1グループかを数える	count scope ループ 初期化 勝ち筋 勝敗 地雷数 旗の数	01_core.md	集計
+05	最優先 01–08	配列・盤面を走査する	全件または全マスを見る	for 二重ループ row col vector 全マス マス目	01_core.md	走査 盤面
+06	最優先 01–08	真偽を早期に判定する	1件でも／全件を調べる	bool any all return winner over 勝敗 終了条件	01_core.md	判定
+07	最優先 01–08	状態更新を1回だけ行う	成功時だけ複数の値を変える	state update 残数 履歴 makeMove play 残数	01_core.md	更新
+08	最優先 01–08	全体結果と局所変数を分ける	複数の対象から結論を集める	result local Deduction scope deduce 推論 safe mine	01_core.md	集計 列挙
+09	高頻度 09–16	添字を使う前に境界を確認する	端や範囲外を扱う	bounds index size 範囲外 isFree 端	02_implementation.md	検証 盤面
+10	高頻度 09–16	隣接候補を生成して選別する	4近傍や8近傍を調べる	neighbors dr dc dx dy 上下左右 斜め 地雷	02_implementation.md	近傍 盤面 列挙
+11	高頻度 09–16	存在確認して重複を防ぐ	同じ結果を一度だけ入れる	find end unique 重複 addUnique safe 重複登録	02_implementation.md	重複 列挙
+12	高頻度 09–16	候補の中から最良を選ぶ	最小候補や最大評価を選ぶ	min_element best score comparator AI bestNextCell 次セル	02_implementation.md	選択 探索
+13	高頻度 09–16	変更内容を逆順に戻す	undoや仮手を取り消す	undo cancel restore history CancelMove undo 手番	02_implementation.md	取消し 更新
+14	高頻度 09–16	空の入力を先に扱う	空vectorや履歴を読む	empty back begin end 空盤面 履歴なし	02_implementation.md	検証
+15	高頻度 09–16	状態を分類して列挙値を返す	複数種類の結果を返す	enum class result branch ShotResult RevealResult fire reveal	02_implementation.md	判定 更新
+16	高頻度 09–16	成功した操作だけ履歴に残す	undoに必要な情報を記録する	history push_back pop_back history 直前の手	02_implementation.md	更新 取消し
+17	発展 17–24	コピー・参照・const参照を選ぶ	元を変えるか保つか決める	copy reference const& auto& Cell pointer ポインタ	03_extension.md	読解 構文
+18	発展 17–24	constメソッドの読み取りを保つ	ヘッダー末尾にconstがある	const member method mutate availableMoves adjacentMines	03_extension.md	読解 構文
+19	発展 17–24	標準アルゴリズムに置き換える	探索・全件・最小を短く書く	find any_of all_of min_element std::find std::all_of	03_extension.md	検索 判定 選択
+20	発展 17–24	要素を安全に削除する	候補や履歴から値を消す	erase find remove iterator eraseCandidate prune	03_extension.md	削除 構文
+21	発展 17–24	再帰の終了条件を先に置く	探索を再帰で進める	recursion base case backtracking solveNextCell Sudoku	03_extension.md	再帰 探索
+22	発展 17–24	仮更新と復元を対にする	候補を一つずつ試す	make cancel restore simulation alpha_beta Sudoku AI	03_extension.md	取消し 探索
+23	発展 17–24	最初の失敗した検査から逆算する	assertやSIGABRTで止まる	assert test debug breakpoint SIGABRT QtCreator	03_extension.md	デバッグ
+24	発展 17–24	結果の順序を保証する	昇順や行優先が必要	ascending order sort traversal ascending availableMoves 行優先	03_extension.md	列挙 順序
